@@ -23,6 +23,51 @@
 
 ---
 
+## Current Engine (changed from the original design)
+
+The active engine is now the official **AI4Bharat IndicXlit** model loaded via
+`ai4bharat.transliteration.XlitEngine`, using the exact settings from AI4Bharat's
+installation guide:
+
+```python
+XlitEngine(["gu", "hi"], beam_width=4, rescore=True, src_script_type="en")
+```
+
+It is a **local** PyTorch/fairseq model (not a cloud API, not an LLM). One shared
+11M-parameter multilingual checkpoint serves both Gujarati and Hindi.
+
+**The project's rule/dictionary pipeline is bypassed by default** so the raw
+model output can be tested. Control this with:
+
+- `.env`: `USE_DICTIONARY=false` (default, raw model) / `true` (old 3-tier pipeline)
+- API request: `"use_dictionary": true|false` (per-request override)
+- CLI: `--dictionary` / `--no-dictionary`
+- `XLIT_RESCORE=true|false`, `XLIT_BEAM_WIDTH=4` also configurable via `.env`
+
+The previous INT8 ONNX engine and the rule/dictionary pipeline remain in the
+code and can still be selected (`backend="onnx"`, `use_dictionary=True`) for
+comparison. Because PyTorch/fairseq is much heavier than ONNX Runtime, raise
+the container memory limit (`.env` now defaults to 4 GB) and expect slower
+inference than the old ~11 ms benchmark.
+
+---
+
+## Why raw-model output differs from the website
+
+The website demo output is a **custom pipeline**, not pure IndicXlit. With
+`use_dictionary: false` (the current default) our API returns raw IndicXlit
+transliteration, so:
+
+| Difference | Why | Fix |
+| :--- | :--- | :--- |
+| `42` stays `42` instead of `૪૨` | IndicXlit leaves digits untouched by default | `NATIVIZE_NUMERALS=true` in `.env` (now the default) converts digits natively |
+| `Near C.G. Road` → `નિયર સી.જી. રોડ` instead of `સી.જી. રોડ નજીક` | Preposition→postposition inversion is a **project rule**, not a model feature | Set `use_dictionary: true` (or `USE_DICTIONARY=true`) to restore the rule/dictionary layer |
+| `India`/`Ahmedabad` transliterated phonetically (`ઇન્ડિયા`, `અહમદાબાદ`) rather than `ભારત`/`અમદાવાદ` | That is semantic translation/lexical correction, which a transliteration model cannot do | Add `india`, `ahmedabad` etc. to `address_terms.json` under `"words"` (hot-reloaded) with `use_dictionary: true` |
+
+To get output closest to the website, use `use_dictionary: true` and add any
+desired lexical corrections to the dictionaries. To test the model alone,
+keep `use_dictionary: false`.
+
 ## Architecture
 
 The engine uses a **3-tier hybrid pipeline**:
@@ -114,9 +159,13 @@ MAX_CPU=1.00
 ```json
 {
   "address": "B-401, KD residency, behind bus station, vastral",
-  "language": "hi"
+  "language": "hi",
+  "use_dictionary": false
 }
 ```
+
+`use_dictionary` is optional and defaults to `USE_DICTIONARY` from `.env`
+(`false`). Set it to `true` to restore the old rule + dictionary pipeline.
 *(Supported `language` values: `"gu"` for Gujarati, `"hi"` for Hindi. Default is `"gu"`).*
 
 #### Success Response (`200 OK`):

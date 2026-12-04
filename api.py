@@ -10,7 +10,8 @@ Endpoint:
     Payload:
         {
             "address": "B-401, naman park, behind vastral party plot",
-            "language": "hi"   // or "gu" (default is "gu")
+            "language": "hi",  // or "gu" (default is "gu")
+            "use_dictionary": false  // optional; false = raw IndicXlit model output
         }
     Response:
         {
@@ -32,24 +33,51 @@ from pathlib import Path
 # Force UTF-8 stdout
 sys.stdout.reconfigure(encoding='utf-8')
 
-from transliterator import AddressTransliterator, get_transliterator
+from transliterator import (
+    AddressTransliterator,
+    get_transliterator,
+    normalize_backend,
+    MODEL_BACKEND,
+    INDICTRANS2_MODEL,
+    INDICTRANS2_BEAMS,
+    BEAM_WIDTH,
+    RESCORE,
+    USE_DICTIONARY,
+)
 
-# Pre-warm transliterators so cold starts happen at boot time
-print("Pre-warming transliteration engines...")
-engine_gu = get_transliterator(lang="gu")
-engine_hi = get_transliterator(lang="hi")
-print("[OK] Both Gujarati and Hindi engines ready!")
+# Pre-warm transliterators so the model download/load happens at boot time.
+# A single checkpoint is shared by both languages.
+print(f"Pre-warming {MODEL_BACKEND} engines...")
+engine_gu = get_transliterator(lang="gu", backend=MODEL_BACKEND)
+engine_hi = get_transliterator(lang="hi", backend=MODEL_BACKEND)
+print(f"[OK] Both Gujarati and Hindi engines ready ({MODEL_BACKEND})!")
+
+
+_ENGINE_NAMES = {
+    'indictrans2': f'AI4Bharat IndicTrans2 ({INDICTRANS2_MODEL}, local)',
+    'indicxlit': 'AI4Bharat IndicXlit (PyTorch, local)',
+    'onnx': 'Legacy INT8 ONNX (local)',
+}
 
 
 class TransliterationAPIHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ('/health', '/api/health', '/'):
             # Health check for Docker / Kubernetes
+            active_backend = engine_gu.backend or MODEL_BACKEND
             self._send_json({
                 'status': 'healthy',
                 'service': 'Address Transliteration API',
                 'supported_languages': ['gu', 'hi'],
-                'engine': 'ONNX INT8 (~80MB RAM)'
+                'supported_models': ['indictrans2', 'indicxlit', 'onnx'],
+                'engine': _ENGINE_NAMES.get(active_backend, active_backend),
+                'backend': active_backend,
+                'indictrans2_model': INDICTRANS2_MODEL,
+                'indictrans2_beams': INDICTRANS2_BEAMS,
+                'beam_width': BEAM_WIDTH,
+                'rescore': RESCORE,
+                'use_dictionary': USE_DICTIONARY,
+                'nativize_numerals': engine_gu.nativize_numerals
             })
         else:
             self.send_response(404)
@@ -72,6 +100,21 @@ class TransliterationAPIHandler(BaseHTTPRequestHandler):
             address = data.get('address', '')
             language = data.get('language', data.get('lang', 'gu')).lower()
 
+            # Per-request override. Default comes from USE_DICTIONARY env var.
+            raw_use_dict = data.get('use_dictionary', USE_DICTIONARY)
+            if isinstance(raw_use_dict, str):
+                use_dictionary = raw_use_dict.strip().lower() in ('1', 'true', 'yes', 'on')
+            else:
+                use_dictionary = bool(raw_use_dict)
+
+            # Per-request model override: "model" or "backend" (e.g. "indictrans2", "indicxlit", "onnx")
+            raw_model = data.get('model', data.get('backend', MODEL_BACKEND))
+            try:
+                backend = normalize_backend(raw_model)
+            except ValueError as e:
+                self._send_json({'success': False, 'error': str(e)}, status=400)
+                return
+
             if language not in ('gu', 'hi'):
                 self._send_json({
                     'success': False,
@@ -85,12 +128,17 @@ class TransliterationAPIHandler(BaseHTTPRequestHandler):
                     'language': language,
                     'original': '',
                     'transliterated': '',
-                    'time_ms': 0
+                    'time_ms': 0,
+                    'backend': backend,
                 })
                 return
 
             t0 = time.time()
-            engine = get_transliterator(lang=language)
+            engine = get_transliterator(
+                lang=language,
+                backend=backend,
+                use_dictionary=use_dictionary,
+            )
             output = engine.transliterate(address)
             elapsed_ms = round((time.time() - t0) * 1000, 2)
 
@@ -99,7 +147,9 @@ class TransliterationAPIHandler(BaseHTTPRequestHandler):
                 'language': language,
                 'original': address,
                 'transliterated': output,
-                'time_ms': elapsed_ms
+                'time_ms': elapsed_ms,
+                'backend': engine.backend or backend,
+                'use_dictionary': engine.use_dictionary
             })
         else:
             self.send_response(404)

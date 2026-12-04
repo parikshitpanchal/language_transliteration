@@ -14,3 +14,6 @@ load_test_*.csv
 # OS metadata
 .DS_Store
 Thumbs.db
+.venv310/
+venv/
+.venv/

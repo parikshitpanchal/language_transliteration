@@ -9,16 +9,30 @@ services:
       - "${PORT:-8000}:${PORT:-8000}"
     restart: unless-stopped
     volumes:
+      # Keep downloaded IndicXlit weights between container rebuilds
+      - xlit_models:/root/.AI4Bharat_Xlit_Models
+      # Dictionaries (only read when USE_DICTIONARY=true)
       - ./address_terms.json:/app/address_terms.json:ro
       - ./address_terms_hi.json:/app/address_terms_hi.json:ro
     environment:
       - PORT=${PORT:-8000}
       - PYTHONUNBUFFERED=1
+      - MODEL_BACKEND=${MODEL_BACKEND:-indictrans2}
+      - INDICTRANS2_MODEL=${INDICTRANS2_MODEL:-ai4bharat/indictrans2-en-indic-dist-200M}
+      - INDICTRANS2_BEAMS=${INDICTRANS2_BEAMS:-5}
+      - USE_DICTIONARY=${USE_DICTIONARY:-false}
+      - XLIT_RESCORE=${XLIT_RESCORE:-true}
+      - XLIT_BEAM_WIDTH=${XLIT_BEAM_WIDTH:-4}
+      - NATIVIZE_NUMERALS=${NATIVIZE_NUMERALS:-true}
+      - NATIVIZE_NUMERALS=${NATIVIZE_NUMERALS:-true}
     deploy:
       resources:
         limits:
-          cpus: '${MAX_CPU:-1.00}'
-          memory: ${MAX_MEMORY:-512M}
+          cpus: '${MAX_CPU:-2.00}'
+          memory: ${MAX_MEMORY:-4096M}
         reservations:
-          cpus: '${RESERVED_CPU:-0.25}'
-          memory: ${RESERVED_MEMORY:-128M}
+          cpus: '${RESERVED_CPU:-0.50}'
+          memory: ${RESERVED_MEMORY:-1024M}
+
+volumes:
+  xlit_models:

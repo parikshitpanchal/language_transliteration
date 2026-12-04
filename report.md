@@ -286,3 +286,25 @@ The README reports ~23.7 ms average latency, 104.8 MiB RAM, <0.05% CPU. The chec
 ## 12. Bottom Line
 
 This is a **self-contained, CPU-only, ONNX-accelerated transliteration microservice**. Its "AI" component is the **AI4Bharat IndicXlit multilingual encoder–decoder Transformer (~11.49 M parameters, 6+6 layers, 256-d, 4 heads, 1024-d FFN)**, converted to **INT8 ONNX** and served locally by **ONNX Runtime 1.30.0** on Python 3.12. It does **not** use any cloud LLM or paid API, and no API keys exist in the project. Dictionaries provide deterministic address-term accuracy, and the neural model handles unseen words as a fallback. Recorded real-world performance is 100% success over 150 addresses at ~11 ms average latency and ~87 MiB RAM.
+
+---
+
+## 13. Update — model replaced with official IndicXlit (post-report change)
+
+After this analysis, the project was changed at the user's request:
+
+| | Before | After (current) |
+| :--- | :--- | :--- |
+| Neural backend | INT8 ONNX, greedy top‑1 | **Official `ai4bharat.transliteration.XlitEngine` (PyTorch/fairseq)** |
+| Settings | greedy, no rescoring | **`beam_width=4`, `rescore=True`, `src_script_type="en"`** (from AI4Bharat's official installation guide) |
+| Project rules/dictionaries | always active | **bypassed by default** (`USE_DICTIONARY=false`) so raw model quality can be tested |
+| Model identity | same 11M IndicXlit checkpoint, INT8 quantized | same 11M IndicXlit checkpoint, full precision (`indicxlit-en-indic-v1.0`) |
+| Cloud/API | none | still **none** — the model runs locally; weights are downloaded once from GitHub releases |
+| Container memory | 128M reserved / 512M limit | 1024M reserved / 4096M limit |
+| Dependencies | 5 small packages | adds `ai4bharat-transliteration==1.1.3` (torch, fairseq, etc.) |
+
+The configured settings are exposed via `.env` (`USE_DICTIONARY`, `XLIT_RESCORE`,
+`XLIT_BEAM_WIDTH`), via the API field `use_dictionary`, and via CLI flags
+`--dictionary` / `--no-dictionary`. The legacy ONNX engine and the old
+rule/dictionary pipeline remain available for A/B comparison. Performance
+numbers in section 9 describe the **old** ONNX path, not the current one.

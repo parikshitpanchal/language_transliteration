@@ -1,0 +1,5 @@
+# Pin torch so pip never pulls the CUDA-enabled build from PyPI.
+# The CPU wheel is installed separately from download.pytorch.org.
+torch==2.2.2+cpu
+# numpy 1.x is required by fairseq (numpy 2 removed removed APIs fairseq uses).
+numpy==1.26.4
