@@ -1,0 +1,754 @@
+{
+  "addresses": [
+    {
+      "id": 1,
+      "address": "A-101, Shreeji Society, nr. City Hospital, Odhav Road, Vastral, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 2,
+      "address": "A-101,the Naman Residency, opp. nr. City Hospital, C.G. Road, Navrangpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 3,
+      "address": "A-101, Adarsh Apartment, behind Near City Hospital, Drive-In Road, Vastrapur, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 4,
+      "address": "A-101, Shree Hari Complex, beside Near City Hospital, S.G. Highway, Bodakdev, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 5,
+      "address": "A-101, Radhe Park Society, Near City Hospital, 100 Feet Road, Satellite, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 6,
+      "address": "A-101, Sarthak Residency, near Bopal Bopal Road, Bopal, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 7,
+      "address": "A-101, Shreeji Society, nr. City Hospital, Sindhu Bhavan Road, Thaltej, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 8,
+      "address": "A-101, Naman Residency, opp. Near City Hospital, S.P. Ring Road, Gota, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 9,
+      "address": "A-101, Adarsh Apartment, behind Near City Hospital, Motera Road, Chandkheda, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 10,
+      "address": "A-101, Shree Hari Complex, beside Near City Hospital, Visat Road, Motera, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 11,
+      "address": "A-101, Radhe Park Society, Near City Hospital, 132 Feet Ring Road, Naranpura, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 12,
+      "address": "A-101, Sarthak Residency, near Paldi Ashram Road, Paldi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 13,
+      "address": "A-101, Shreeji Society, nr. City Hospital, C.G. Road, Ellisbridge, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 14,
+      "address": "A-101, Naman Residency, opp. Near City Hospital, Pritam Nagar, Ambawadi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 15,
+      "address": "A-101, Adarsh Apartment, behind Near City Hospital, Jawahar Chowk, Maninagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 16,
+      "address": "A-101, Shree Hari Complex, beside Near City Hospital, Jivraj Park Road, Vasna, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 17,
+      "address": "A-101, Radhe Park Society, Near City Hospital, Corporate Road, Prahladnagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 18,
+      "address": "A-101, Sarthak Residency, near Memnagar Gurukul Road, Memnagar, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 19,
+      "address": "A-101, Shreeji Society, nr. City Hospital, S.G. Highway, Sola, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 20,
+      "address": "A-101, Naman Residency, opp. Near City Hospital, New Ranip Road, Ranip, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 21,
+      "address": "A-101, Adarsh Apartment, behind Near City Hospital, Nikol Gam Road, Nikol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 22,
+      "address": "A-101, Shree Hari Complex, beside Near City Hospital, Naroda Road, Naroda, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 23,
+      "address": "A-101, Radhe Park Society, Near City Hospital, Odhav Ring Road, Odhav, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 24,
+      "address": "A-101, Sarthak Residency, near Vatva Vatva GIDC Road, Vatva, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 25,
+      "address": "A-101, Shreeji Society, nr. City Hospital, Ramol Road, Ramol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 26,
+      "address": "A-101, Naman Residency, opp. Near City Hospital, CTM Cross Road, CTM, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 27,
+      "address": "A-101, Adarsh Apartment, behind Near City Hospital, Khokhra Road, Khokhra, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 28,
+      "address": "A-101, Shree Hari Complex, beside Near City Hospital, Shahibaug Road, Shahibaug, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 29,
+      "address": "A-101, Radhe Park Society, Near City Hospital, Ashram Road, Sabarmati, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 30,
+      "address": "A-101, Sarthak Residency, near Usmanpura Ashram Road, Usmanpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 31,
+      "address": "A-101, Shreeji Society, nr. Opp. Main Road, Odhav Road, Vastral, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 32,
+      "address": "A-101, Naman Residency, opp. Main Road, C.G. Road, Navrangpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 33,
+      "address": "A-101, Adarsh Apartment, behind Opp. Main Road, Drive-In Road, Vastrapur, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 34,
+      "address": "A-101, Shree Hari Complex, beside Opp. Main Road, S.G. Highway, Bodakdev, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 35,
+      "address": "A-101, Radhe Park Society, Opp. Main Road, 100 Feet Road, Satellite, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 36,
+      "address": "A-101, Sarthak Residency, near Bopal Bopal Road, Bopal, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 37,
+      "address": "A-101, Shreeji Society, nr. Opp. Main Road, Sindhu Bhavan Road, Thaltej, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 38,
+      "address": "A-101, Naman Residency, opp. Main Road, S.P. Ring Road, Gota, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 39,
+      "address": "A-101, Adarsh Apartment, behind Opp. Main Road, Motera Road, Chandkheda, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 40,
+      "address": "A-101, Shree Hari Complex, beside Opp. Main Road, Visat Road, Motera, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 41,
+      "address": "A-101, Radhe Park Society, Opp. Main Road, 132 Feet Ring Road, Naranpura, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 42,
+      "address": "A-101, Sarthak Residency, near Paldi Ashram Road, Paldi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 43,
+      "address": "A-101, Shreeji Society, nr. Opp. Main Road, C.G. Road, Ellisbridge, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 44,
+      "address": "A-101, Naman Residency, opp. Main Road, Pritam Nagar, Ambawadi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 45,
+      "address": "A-101, Adarsh Apartment, behind Opp. Main Road, Jawahar Chowk, Maninagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 46,
+      "address": "A-101, Shree Hari Complex, beside Opp. Main Road, Jivraj Park Road, Vasna, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 47,
+      "address": "A-101, Radhe Park Society, Opp. Main Road, Corporate Road, Prahladnagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 48,
+      "address": "A-101, Sarthak Residency, near Memnagar Gurukul Road, Memnagar, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 49,
+      "address": "A-101, Shreeji Society, nr. Opp. Main Road, S.G. Highway, Sola, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 50,
+      "address": "A-101, Naman Residency, opp. Main Road, New Ranip Road, Ranip, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 51,
+      "address": "A-101, Adarsh Apartment, behind Opp. Main Road, Nikol Gam Road, Nikol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 52,
+      "address": "A-101, Shree Hari Complex, beside Opp. Main Road, Naroda Road, Naroda, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 53,
+      "address": "A-101, Radhe Park Society, Opp. Main Road, Odhav Ring Road, Odhav, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 54,
+      "address": "A-101, Sarthak Residency, near Vatva Vatva GIDC Road, Vatva, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 55,
+      "address": "A-101, Shreeji Society, nr. Opp. Main Road, Ramol Road, Ramol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 56,
+      "address": "A-101, Naman Residency, opp. Main Road, CTM Cross Road, CTM, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 57,
+      "address": "A-101, Adarsh Apartment, behind Opp. Main Road, Khokhra Road, Khokhra, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 58,
+      "address": "A-101, Shree Hari Complex, beside Opp. Main Road, Shahibaug Road, Shahibaug, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 59,
+      "address": "A-101, Radhe Park Society, Opp. Main Road, Ashram Road, Sabarmati, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 60,
+      "address": "A-101, Sarthak Residency, near Usmanpura Ashram Road, Usmanpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 61,
+      "address": "A-101, Shreeji Society, nr. Behind Railway Station, Odhav Road, Vastral, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 62,
+      "address": "A-101, Naman Residency, opp. Behind Railway Station, C.G. Road, Navrangpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 63,
+      "address": "A-101, Adarsh Apartment, behind Railway Station, Drive-In Road, Vastrapur, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 64,
+      "address": "A-101, Shree Hari Complex, beside Behind Railway Station, S.G. Highway, Bodakdev, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 65,
+      "address": "A-101, Radhe Park Society, Behind Railway Station, 100 Feet Road, Satellite, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 66,
+      "address": "A-101, Sarthak Residency, near Bopal Bopal Road, Bopal, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 67,
+      "address": "A-101, Shreeji Society, nr. Behind Railway Station, Sindhu Bhavan Road, Thaltej, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 68,
+      "address": "A-101, Naman Residency, opp. Behind Railway Station, S.P. Ring Road, Gota, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 69,
+      "address": "A-101, Adarsh Apartment, behind Railway Station, Motera Road, Chandkheda, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 70,
+      "address": "A-101, Shree Hari Complex, beside Behind Railway Station, Visat Road, Motera, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 71,
+      "address": "A-101, Radhe Park Society, Behind Railway Station, 132 Feet Ring Road, Naranpura, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 72,
+      "address": "A-101, Sarthak Residency, near Paldi Ashram Road, Paldi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 73,
+      "address": "A-101, Shreeji Society, nr. Behind Railway Station, C.G. Road, Ellisbridge, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 74,
+      "address": "A-101, Naman Residency, opp. Behind Railway Station, Pritam Nagar, Ambawadi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 75,
+      "address": "A-101, Adarsh Apartment, behind Railway Station, Jawahar Chowk, Maninagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 76,
+      "address": "A-101, Shree Hari Complex, beside Behind Railway Station, Jivraj Park Road, Vasna, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 77,
+      "address": "A-101, Radhe Park Society, Behind Railway Station, Corporate Road, Prahladnagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 78,
+      "address": "A-101, Sarthak Residency, near Memnagar Gurukul Road, Memnagar, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 79,
+      "address": "A-101, Shreeji Society, nr. Behind Railway Station, S.G. Highway, Sola, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 80,
+      "address": "A-101, Naman Residency, opp. Behind Railway Station, New Ranip Road, Ranip, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 81,
+      "address": "A-101, Adarsh Apartment, behind Railway Station, Nikol Gam Road, Nikol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 82,
+      "address": "A-101, Shree Hari Complex, beside Behind Railway Station, Naroda Road, Naroda, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 83,
+      "address": "A-101, Radhe Park Society, Behind Railway Station, Odhav Ring Road, Odhav, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 84,
+      "address": "A-101, Sarthak Residency, near Vatva Vatva GIDC Road, Vatva, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 85,
+      "address": "A-101, Shreeji Society, nr. Behind Railway Station, Ramol Road, Ramol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 86,
+      "address": "A-101, Naman Residency, opp. Behind Railway Station, CTM Cross Road, CTM, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 87,
+      "address": "A-101, Adarsh Apartment, behind Railway Station, Khokhra Road, Khokhra, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 88,
+      "address": "A-101, Shree Hari Complex, beside Behind Railway Station, Shahibaug Road, Shahibaug, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 89,
+      "address": "A-101, Radhe Park Society, Behind Railway Station, Ashram Road, Sabarmati, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 90,
+      "address": "A-101, Sarthak Residency, near Usmanpura Ashram Road, Usmanpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 91,
+      "address": "A-101, Shreeji Society, nr. Beside Shreeji Complex, Odhav Road, Vastral, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 92,
+      "address": "A-101, Naman Residency, opp. Beside Shreeji Complex, C.G. Road, Navrangpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 93,
+      "address": "A-101, Adarsh Apartment, behind Beside Shreeji Complex, Drive-In Road, Vastrapur, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 94,
+      "address": "A-101, Shree Hari Complex, beside Shreeji Complex, S.G. Highway, Bodakdev, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 95,
+      "address": "A-101, Radhe Park Society, Beside Shreeji Complex, 100 Feet Road, Satellite, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 96,
+      "address": "A-101, Sarthak Residency, near Bopal Bopal Road, Bopal, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 97,
+      "address": "A-101, Shreeji Society, nr. Beside Shreeji Complex, Sindhu Bhavan Road, Thaltej, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 98,
+      "address": "A-101, Naman Residency, opp. Beside Shreeji Complex, S.P. Ring Road, Gota, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 99,
+      "address": "A-101, Adarsh Apartment, behind Beside Shreeji Complex, Motera Road, Chandkheda, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 100,
+      "address": "A-101, Shree Hari Complex, beside Shreeji Complex, Visat Road, Motera, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 101,
+      "address": "A-101, Radhe Park Society, Beside Shreeji Complex, 132 Feet Ring Road, Naranpura, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 102,
+      "address": "A-101, Sarthak Residency, near Paldi Ashram Road, Paldi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 103,
+      "address": "A-101, Shreeji Society, nr. Beside Shreeji Complex, C.G. Road, Ellisbridge, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 104,
+      "address": "A-101, Naman Residency, opp. Beside Shreeji Complex, Pritam Nagar, Ambawadi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 105,
+      "address": "A-101, Adarsh Apartment, behind Beside Shreeji Complex, Jawahar Chowk, Maninagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 106,
+      "address": "A-101, Shree Hari Complex, beside Shreeji Complex, Jivraj Park Road, Vasna, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 107,
+      "address": "A-101, Radhe Park Society, Beside Shreeji Complex, Corporate Road, Prahladnagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 108,
+      "address": "A-101, Sarthak Residency, near Memnagar Gurukul Road, Memnagar, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 109,
+      "address": "A-101, Shreeji Society, nr. Beside Shreeji Complex, S.G. Highway, Sola, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 110,
+      "address": "A-101, Naman Residency, opp. Beside Shreeji Complex, New Ranip Road, Ranip, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 111,
+      "address": "A-101, Adarsh Apartment, behind Beside Shreeji Complex, Nikol Gam Road, Nikol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 112,
+      "address": "A-101, Shree Hari Complex, beside Shreeji Complex, Naroda Road, Naroda, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 113,
+      "address": "A-101, Radhe Park Society, Beside Shreeji Complex, Odhav Ring Road, Odhav, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 114,
+      "address": "A-101, Sarthak Residency, near Vatva Vatva GIDC Road, Vatva, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 115,
+      "address": "A-101, Shreeji Society, nr. Beside Shreeji Complex, Ramol Road, Ramol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 116,
+      "address": "A-101, Naman Residency, opp. Beside Shreeji Complex, CTM Cross Road, CTM, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 117,
+      "address": "A-101, Adarsh Apartment, behind Beside Shreeji Complex, Khokhra Road, Khokhra, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 118,
+      "address": "A-101, Shree Hari Complex, beside Shreeji Complex, Shahibaug Road, Shahibaug, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 119,
+      "address": "A-101, Radhe Park Society, Beside Shreeji Complex, Ashram Road, Sabarmati, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 120,
+      "address": "A-101, Sarthak Residency, near Usmanpura Ashram Road, Usmanpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 121,
+      "address": "A-101, Shreeji Society, nr. Bus Stand, Odhav Road, Vastral, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 122,
+      "address": "A-101, Naman Residency, opp. Near Bus Stand, C.G. Road, Navrangpura, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 123,
+      "address": "A-101, Adarsh Apartment, behind Near Bus Stand, Drive-In Road, Vastrapur, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 124,
+      "address": "A-101, Shree Hari Complex, beside Near Bus Stand, S.G. Highway, Bodakdev, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 125,
+      "address": "A-101, Radhe Park Society, Near Bus Stand, 100 Feet Road, Satellite, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 126,
+      "address": "A-101, Sarthak Residency, near Bopal Bopal Road, Bopal, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 127,
+      "address": "A-101, Shreeji Society, nr. Bus Stand, Sindhu Bhavan Road, Thaltej, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 128,
+      "address": "A-101, Naman Residency, opp. Near Bus Stand, S.P. Ring Road, Gota, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 129,
+      "address": "A-101, Adarsh Apartment, behind Near Bus Stand, Motera Road, Chandkheda, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 130,
+      "address": "A-101, Shree Hari Complex, beside Near Bus Stand, Visat Road, Motera, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 131,
+      "address": "A-101, Radhe Park Society, Near Bus Stand, 132 Feet Ring Road, Naranpura, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 132,
+      "address": "A-101, Sarthak Residency, near Paldi Ashram Road, Paldi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 133,
+      "address": "A-101, Shreeji Society, nr. Bus Stand, C.G. Road, Ellisbridge, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 134,
+      "address": "A-101, Naman Residency, opp. Near Bus Stand, Pritam Nagar, Ambawadi, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 135,
+      "address": "A-101, Adarsh Apartment, behind Near Bus Stand, Jawahar Chowk, Maninagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 136,
+      "address": "A-101, Shree Hari Complex, beside Near Bus Stand, Jivraj Park Road, Vasna, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 137,
+      "address": "A-101, Radhe Park Society, Near Bus Stand, Corporate Road, Prahladnagar, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 138,
+      "address": "A-101, Sarthak Residency, near Memnagar Gurukul Road, Memnagar, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 139,
+      "address": "A-101, Shreeji Society, nr. Bus Stand, S.G. Highway, Sola, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 140,
+      "address": "A-101, Naman Residency, opp. Near Bus Stand, New Ranip Road, Ranip, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 141,
+      "address": "A-101, Adarsh Apartment, behind Near Bus Stand, Nikol Gam Road, Nikol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 142,
+      "address": "A-101, Shree Hari Complex, beside Near Bus Stand, Naroda Road, Naroda, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 143,
+      "address": "A-101, Radhe Park Society, Near Bus Stand, Odhav Ring Road, Odhav, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 144,
+      "address": "A-101, Sarthak Residency, near Vatva Vatva GIDC Road, Vatva, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 145,
+      "address": "A-101, Shreeji Society, nr. Bus Stand, Ramol Road, Ramol, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 146,
+      "address": "A-101, Naman Residency, opp. Near Bus Stand, CTM Cross Road, CTM, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 147,
+      "address": "A-101, Adarsh Apartment, behind Near Bus Stand, Khokhra Road, Khokhra, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 148,
+      "address": "A-101, Shree Hari Complex, beside Near Bus Stand, Shahibaug Road, Shahibaug, Ahmedabad",
+      "language": "hi"
+    },
+    {
+      "id": 149,
+      "address": "A-101, Radhe Park Society, Near Bus Stand, Ashram Road, Sabarmati, Ahmedabad",
+      "language": "gu"
+    },
+    {
+      "id": 150,
+      "address": "A-101, Sarthak Residency, near Usmanpura Ashram Road, Usmanpura, Ahmedabad",
+      "language": "hi"
+    }
+  ]
+}
