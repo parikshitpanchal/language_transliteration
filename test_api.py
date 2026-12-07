@@ -14,6 +14,7 @@ import importlib.util
 import json
 import os
 import sys
+import tempfile
 import threading
 import time
 import types
@@ -26,6 +27,11 @@ sys.path.insert(0, str(BASE))
 
 # --- Stub both official engines before importing transliterator ---
 os.environ["MODEL_BACKEND"] = "indicxlit"
+os.environ["USE_DICTIONARY"] = "false"
+os.environ["NATIVIZE_NUMERALS"] = "true"
+_TMP_QUEUE_DIR = tempfile.TemporaryDirectory()
+_TMP_QUEUE_FILE = Path(_TMP_QUEUE_DIR.name) / "test_pending.jsonl"
+os.environ["PENDING_ADDRESSES_FILE"] = str(_TMP_QUEUE_FILE)
 
 fake_pkg = types.ModuleType("ai4bharat")
 fake_trans = types.ModuleType("ai4bharat.transliteration")
@@ -177,6 +183,59 @@ init = api.engine_gu.engine._engine.init
 check("XlitEngine init settings",
       set(init["langs"]) == {"gu", "hi"} and init["beam_width"] == 4
       and init["rescore"] is True and init["src_script_type"] == "en", str(init))
+
+# --- Address ingestion endpoint tests ---
+st, body, _ = call("POST", "/addresses", {"address": "42, Navrangpura, Ahmedabad"})
+check("POST /addresses single", st == 200 and body.get("queued") == 1, str(body))
+
+st, body, _ = call("POST", "/api/addresses", {"addresses": ["Addr 1", "", "Addr 2"]})
+check("POST /api/addresses batch", st == 200 and body.get("queued") == 2, str(body))
+
+st, body, _ = call("POST", "/addresses", ["Addr 3", "Addr 4"])
+check("POST /addresses raw list", st == 200 and body.get("queued") == 2, str(body))
+
+st, body, _ = call("POST", "/addresses", {"wrong_key": "x"})
+check("POST /addresses invalid 400", st == 400)
+
+st, body, _ = call("GET", "/addresses/status")
+check("GET /addresses/status count", st == 200 and body.get("pending_count") == 5, str(body))
+
+# --- Offline auto-dictionary guardrail unit tests ---
+import expand_dictionary
+
+dec1, rsn1, _ = expand_dictionary.evaluate_candidate(
+    "ahmedabad", "અહમદાબાદ", "અમદાવાદ", "gu",
+    {"count": 10, "final_ratio": 0.2}, set(),
+)
+check("Guardrail accepts ahmedabad", dec1 == "accept" and rsn1 == "phonetic_match", rsn1)
+
+dec2, rsn2, _ = expand_dictionary.evaluate_candidate(
+    "lifestyle", "લાઇફસ્ટાઇલ", "જીવનશૈલી", "gu",
+    {"count": 10, "final_ratio": 0.0}, set(),
+)
+check("Guardrail rejects lifestyle", dec2 == "reject" and rsn2 == "low_phonetic_similarity", rsn2)
+
+dec3, rsn3, _ = expand_dictionary.evaluate_candidate(
+    "india", "ઇન્ડિયા", "ભારત", "gu",
+    {"count": 10, "final_ratio": 0.9}, set(),
+)
+check("Guardrail accepts india tail", dec3 == "accept" and rsn3 == "location_tail_exception", rsn3)
+
+dec4, rsn4, _ = expand_dictionary.evaluate_candidate(
+    "road", "રોડ", "માર્ગ", "gu",
+    {"count": 10, "final_ratio": 0.0}, {"road"},
+)
+check("Guardrail protects existing dict", dec4 == "skip" and rsn4 == "already_in_dictionary", rsn4)
+
+claimed, should_del = expand_dictionary._claim_queue_file(_TMP_QUEUE_FILE, dry_run=False)
+check("Queue claimed atomically",
+      claimed is not None and should_del is True and not _TMP_QUEUE_FILE.exists(),
+      str(claimed))
+if claimed is not None:
+    loaded = expand_dictionary._load_addresses_from_file(claimed)
+    check("Queue loaded 5 addresses", len(loaded) == 5, str(len(loaded)))
+    claimed.unlink(missing_ok=True)
+_TMP_QUEUE_DIR.cleanup()
 
 httpd.shutdown()
 failed = [n for n, c in checks if not c]

@@ -26,7 +26,9 @@ Endpoint:
 import json
 import os
 import sys
+import threading
 import time
+from datetime import datetime, timezone
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -51,6 +53,50 @@ print(f"Pre-warming {MODEL_BACKEND} engines...")
 engine_gu = get_transliterator(lang="gu", backend=MODEL_BACKEND)
 engine_hi = get_transliterator(lang="hi", backend=MODEL_BACKEND)
 print(f"[OK] Both Gujarati and Hindi engines ready ({MODEL_BACKEND})!")
+
+_PENDING_LOCK = threading.Lock()
+
+
+def _get_pending_file() -> Path:
+    raw = os.environ.get("PENDING_ADDRESSES_FILE", "pending_addresses.jsonl")
+    p = Path(raw)
+    return p if p.is_absolute() else (Path(__file__).parent / p)
+
+
+def _count_pending_addresses() -> int:
+    path = _get_pending_file()
+    if not path.is_file():
+        return 0
+    with _PENDING_LOCK:
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return sum(1 for line in f if line.strip())
+        except OSError:
+            return 0
+
+
+def _extract_addresses_from_payload(data) -> list[str]:
+    if isinstance(data, list):
+        items = data
+    elif isinstance(data, dict):
+        if "addresses" in data:
+            if not isinstance(data["addresses"], list):
+                raise ValueError("'addresses' must be a JSON array")
+            items = data["addresses"]
+        elif "address" in data:
+            items = [data["address"]]
+        else:
+            raise ValueError("Expected 'address', 'addresses', or a JSON array")
+    else:
+        raise ValueError("Expected a JSON object or array")
+
+    cleaned = []
+    for item in items:
+        if isinstance(item, str):
+            text = item.strip()
+            if text:
+                cleaned.append(text)
+    return cleaned
 
 
 _ENGINE_NAMES = {
@@ -77,7 +123,15 @@ class TransliterationAPIHandler(BaseHTTPRequestHandler):
                 'beam_width': BEAM_WIDTH,
                 'rescore': RESCORE,
                 'use_dictionary': USE_DICTIONARY,
-                'nativize_numerals': engine_gu.nativize_numerals
+                'nativize_numerals': engine_gu.nativize_numerals,
+                'pending_addresses_count': _count_pending_addresses()
+            })
+        elif self.path in ('/addresses/status', '/api/addresses/status'):
+            pending_file = _get_pending_file()
+            self._send_json({
+                'success': True,
+                'pending_count': _count_pending_addresses(),
+                'file': pending_file.name,
             })
         else:
             self.send_response(404)
@@ -150,6 +204,40 @@ class TransliterationAPIHandler(BaseHTTPRequestHandler):
                 'time_ms': elapsed_ms,
                 'backend': engine.backend or backend,
                 'use_dictionary': engine.use_dictionary
+            })
+        elif self.path in ('/addresses', '/api/addresses'):
+            content_len = int(self.headers.get('Content-Length', 0))
+            if content_len == 0:
+                self._send_json({'success': False, 'error': 'Empty request body'}, status=400)
+                return
+
+            try:
+                raw_body = self.rfile.read(content_len).decode('utf-8')
+                data = json.loads(raw_body)
+                addresses = _extract_addresses_from_payload(data)
+            except ValueError as e:
+                self._send_json({'success': False, 'error': str(e)}, status=400)
+                return
+            except Exception as e:
+                self._send_json({'success': False, 'error': f'Invalid JSON: {str(e)}'}, status=400)
+                return
+
+            if not addresses:
+                self._send_json({'success': False, 'error': 'No non-empty addresses provided'}, status=400)
+                return
+
+            pending_file = _get_pending_file()
+            now = datetime.now(timezone.utc).isoformat()
+            with _PENDING_LOCK:
+                pending_file.parent.mkdir(parents=True, exist_ok=True)
+                with open(pending_file, 'a', encoding='utf-8') as f:
+                    for addr in addresses:
+                        f.write(json.dumps({'address': addr, 'received_at': now}, ensure_ascii=False) + '\n')
+
+            self._send_json({
+                'success': True,
+                'queued': len(addresses),
+                'file': pending_file.name,
             })
         else:
             self.send_response(404)
