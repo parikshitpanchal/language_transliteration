@@ -18,7 +18,9 @@ Thumbs.db
 venv/
 .venv/
 
+
 # Auto-dictionary queue, backups, and logs
 pending_addresses*.jsonl
 auto_dict_log.json
 *.json.bak
+batch_results/

@@ -746,8 +746,19 @@ class AddressTransliterator:
         clean_key = token.lower().rstrip('.,')
         if clean_key in self.words:
             return self.words[clean_key]
-        if token.isupper() and token.isalpha() and len(token) <= 5:
-            return ''.join(self.letter_map.get(c.lower(), c) for c in token)
+        stripped = token.rstrip('.')
+        has_no_vowels = not any(c in 'aeiouy' for c in stripped.lower())
+        if stripped.isalpha() and (
+            (stripped.isupper() and len(stripped) < 5)
+            or (2 <= len(stripped) <= 4 and has_no_vowels)
+        ):
+            suffix = token[len(stripped):]
+            return ''.join(self.letter_map.get(c.lower(), c) for c in stripped) + suffix
+        if '.' in token:
+            dot_parts = [p for p in token.split('.') if p]
+            if len(dot_parts) >= 2 and all(len(p) == 1 and p.isalpha() for p in dot_parts):
+                trailing_dot = '.' if token.endswith('.') else ''
+                return '.'.join(self.letter_map.get(p.lower(), p) for p in dot_parts) + trailing_dot
         if '-' in token:
             parts = token.split('-')
             return '-'.join(self._transliterate_word(p) for p in parts if p)
@@ -760,14 +771,14 @@ class AddressTransliterator:
         if key in self.words:
             return self.words[key]
         if self.engine:
-            if key not in self.cache:
+            if word not in self.cache:
                 try:
-                    result = self.engine.translit_word(key, topk=1)
+                    result = self.engine.translit_word(word, topk=1)
                     candidates = result.get(self.lang, [])
-                    self.cache[key] = candidates[0] if candidates else word
+                    self.cache[word] = candidates[0] if candidates else word
                 except Exception:
-                    self.cache[key] = word
-            return self.cache[key]
+                    self.cache[word] = word
+            return self.cache[word]
         return word
 
     # ------------------------------------------------------------------ #
